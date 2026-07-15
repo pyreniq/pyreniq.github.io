@@ -5,21 +5,90 @@ import Hero from "../components/Hero.astro";
 import Benefits from "../components/Benefits.astro";
 import ProductSection from "../components/ProductSection.astro";
 import MultiSportSection from "../components/MultiSportSection.astro";
+import FaqSection from "../components/FaqSection.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Footer from "../components/Footer.astro";
 import coach from "../assets/screens/pyreniq-coach.png";
 import objective from "../assets/screens/pyreniq-objective.png";
 import courses from "../assets/screens/pyreniq-courses.png";
+import appIcon from "../assets/brand/pyreniq-app-icon.png";
 import { siteConfig } from "../config/site";
+import { faqItems } from "../data/faq";
 
+const rootUrl = new URL("/", Astro.site).href;
+const iconUrl = new URL(appIcon.src, Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: siteConfig.name,
-  applicationCategory: "SportsApplication",
-  operatingSystem: "iOS",
-  downloadUrl: siteConfig.appStoreUrl,
-  description: siteConfig.seoDescription,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${rootUrl}#organization`,
+      name: siteConfig.name,
+      url: rootUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: iconUrl,
+        width: 1254,
+        height: 1254,
+      },
+      email: siteConfig.supportEmail,
+      sameAs: [siteConfig.appStoreUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${rootUrl}#website`,
+      name: siteConfig.name,
+      url: rootUrl,
+      description: siteConfig.seoDescription,
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${rootUrl}#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${rootUrl}#application`,
+      name: siteConfig.name,
+      url: rootUrl,
+      applicationCategory: "SportsApplication",
+      applicationSubCategory: "Application d’entraînement trail",
+      operatingSystem: "iOS",
+      inLanguage: "fr-FR",
+      downloadUrl: siteConfig.appStoreUrl,
+      installUrl: siteConfig.appStoreUrl,
+      description: siteConfig.seoDescription,
+      publisher: { "@id": `${rootUrl}#organization` },
+      featureList: [
+        "Coach trail assisté par intelligence artificielle",
+        "Analyse des activités Strava",
+        "Suivi d’objectif trail et ultra-trail",
+        "Préparation adaptative selon l’activité et le ressenti",
+        "Analyse de la cohérence des courses",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${rootUrl}#faq`,
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${rootUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Accueil",
+          item: rootUrl,
+        },
+      ],
+    },
+  ],
 };
 ---
 
@@ -31,36 +100,37 @@ const jsonLd = {
     <Benefits />
     <ProductSection
       id="coach"
-      eyebrow="LE COACH PYRÉNIQ"
-      title="Un Coach qui s’adapte à ta réalité."
-      text="PyrénIQ ne se contente pas d’afficher un programme figé. Ses recommandations évoluent selon ta charge récente, ta récupération, tes habitudes sportives et les données disponibles."
-      bullets={["Une recommandation claire pour aujourd’hui", "Une vision adaptative des prochains jours", "Une approche compatible avec plusieurs sports"]}
+      eyebrow="LE COACH TRAIL PYRÉNIQ"
+      title="Un coach trail IA qui transforme tes données en conseils utiles."
+      text="PyrénIQ analyse tes activités récentes, ton objectif et ton ressenti pour éclairer ta prochaine décision. Les recommandations évoluent avec les données disponibles : charge, récupération, régularité et contexte d’entraînement."
+      bullets={["Une recommandation claire pour ta journée", "Une préparation trail qui s’adapte à ton activité réelle", "Une lecture prudente, sans promesse de performance"]}
       image={coach}
-      alt="Écran Coach de PyrénIQ présentant une semaine adaptative."
+      alt="Capture d’écran du coach trail IA PyrénIQ présentant une semaine d’entraînement adaptative."
       crop
       tone="dark"
     />
     <ProductSection
       id="objectif"
-      eyebrow="TON CAP"
-      title="Reste aligné avec ton objectif."
-      text="Visualise ton objectif principal, comprends où tu en es et repère les signaux qui méritent ton attention."
-      bullets={["Un objectif principal clairement identifié", "Des repères sur l’endurance, la régularité et la récupération", "Une préparation qui évolue avec ton activité réelle"]}
+      eyebrow="PRÉPARATION TRAIL ET ULTRA"
+      title="Prépare ton trail ou ton ultra avec un cap clair."
+      text="Du premier trail à la préparation d’un ultra ou d’un 100 km, PyrénIQ relie ton objectif à ce que tu fais réellement. Tu visualises les repères qui comptent sans perdre de vue la progressivité et la récupération."
+      bullets={["Un objectif principal avec distance, dénivelé et date", "Des repères sur l’endurance, la régularité et la récupération", "Une préparation ultra-trail replacée dans ton contexte"]}
       image={objective}
-      alt="Écran Objectif de PyrénIQ présentant le suivi d’une préparation de course."
+      alt="Analyse d’un objectif trail dans PyrénIQ avec suivi de la préparation, de l’endurance et de la récupération."
       reverse
       tone="cream"
     />
     <ProductSection
       id="courses"
-      eyebrow="TES PROCHAINES COURSES"
-      title="Choisis des courses cohérentes avec ton profil."
-      text="PyrénIQ t’aide à comprendre comment une course se compare à ton niveau, à ton historique récent et à ton objectif."
-      bullets={["Un avis synthétique du Coach", "Une lecture de la distance, du dénivelé et des efforts longs", "Des informations de fiabilité sur les dates et les données"]}
+      eyebrow="CATALOGUE DE COURSES TRAIL"
+      title="Choisis une course cohérente avec ta préparation trail."
+      text="PyrénIQ compare les caractéristiques d’une course à ton historique récent et à ton objectif. Tu comprends plus vite ce que la distance, le dénivelé et la durée d’effort impliquent pour ta préparation."
+      bullets={["Un avis synthétique du coach trail", "Une lecture de la distance, du dénivelé et des efforts longs", "Des informations de fiabilité sur les dates et les données"]}
       image={courses}
-      alt="Écran Courses de PyrénIQ présentant l’avis du Coach sur une course."
+      alt="Catalogue des courses trail PyrénIQ avec avis du coach IA sur la distance et le dénivelé."
     />
     <MultiSportSection />
+    <FaqSection />
     <FinalCta />
   </main>
   <Footer />

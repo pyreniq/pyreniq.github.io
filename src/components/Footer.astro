@@ -7,7 +7,10 @@ import { siteConfig } from "../config/site";
   <div class="container footer-inner">
     <div class="footer-brand"><BrandLogo /><p>{siteConfig.tagline}.</p></div>
     <nav aria-label="Liens de pied de page">
-      <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer">App Store<span class="visually-hidden"> (nouvel onglet)</span></a>
+      <a href={`${siteConfig.home}#coach`}>Coach trail IA</a>
+      <a href={`${siteConfig.home}#objectif`}>Préparation ultra-trail</a>
+      <a href={`${siteConfig.home}#faq`}>Questions fréquentes</a>
+      <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer external" title="Télécharger PyrénIQ sur l’App Store">App Store<span class="visually-hidden"> (nouvel onglet)</span></a>
       <a href={siteConfig.legal.privacy}>Confidentialité</a>
       <a href={siteConfig.legal.support}>Support</a>
       <a href={siteConfig.legal.accountDeletion}>Suppression du compte</a>

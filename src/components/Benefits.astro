@@ -1,17 +1,17 @@
 ---
 const benefits = [
-  { icon: "pulse", title: "Comprends ton état du jour", text: "Identifie quand maintenir le rythme, récupérer ou adapter ta séance." },
-  { icon: "route", title: "Adapte ton entraînement", text: "Le Coach tient compte de tes activités, de ton objectif et de ton ressenti récent." },
-  { icon: "peak", title: "Prépare tes prochaines courses", text: "Suis ta progression et évalue la cohérence d’une course avec ton contexte actuel." },
+  { icon: "pulse", title: "Analyse ta charge et ta récupération", text: "Transforme tes activités récentes et ton ressenti en repères lisibles pour décider avec plus de recul." },
+  { icon: "route", title: "Adapte ton entraînement trail", text: "Le coach IA tient compte de ton objectif et de ta pratique réelle pour éviter de suivre un plan déconnecté du terrain." },
+  { icon: "peak", title: "Prépare ton prochain trail ou ultra", text: "Suis ta régularité, tes efforts longs et la cohérence d’une course avec ta préparation actuelle." },
 ];
 ---
 
-<section class="section benefits" aria-labelledby="benefits-title">
+<section class="section benefits" id="fonctionnement" aria-labelledby="benefits-title">
   <div class="container">
     <div class="section-heading">
-      <p class="eyebrow">DES REPÈRES, PAS DU BRUIT</p>
-      <h2 id="benefits-title">Tout ce qu’il te faut pour décider aujourd’hui.</h2>
-      <p>PyrénIQ transforme tes données récentes en repères simples, utiles et compréhensibles.</p>
+      <p class="eyebrow">ANALYSE, ADAPTATION, PRÉPARATION</p>
+      <h2 id="benefits-title">Une application d’entraînement trail pour décider chaque jour.</h2>
+      <p>PyrénIQ donne du sens à tes données sportives pour relier la séance du jour à ta préparation trail ou ultra-trail.</p>
     </div>
     <div class="benefit-grid">
       {benefits.map((benefit) => (
