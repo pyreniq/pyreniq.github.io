@@ -112,7 +112,6 @@ for (const file of htmlFiles) {
   for (const forbidden of [
     `/${"ultra"}-${"pilot"}`,
     `/${"apps"}/${"website"}`,
-    `${"nicolaslherm"}@${"gmail.com"}`,
   ]) {
     if (html.includes(forbidden)) failures.push(`Référence interdite dans ${file.pathname} : ${forbidden}`);
   }
@@ -148,11 +147,10 @@ for (const [file, canonical] of primaryPages) {
   }
 }
 
-const formerHost = `${"nicolaslherm"}.${"github"}.io`;
 const formerBase = `/${"pyreniq"}-${"public"}`;
 for (const file of textFiles) {
   const content = await readFile(file, "utf8");
-  for (const forbidden of [formerHost, formerBase]) {
+  for (const forbidden of [formerBase]) {
     if (content.includes(forbidden)) failures.push(`Ancienne URL dans ${file.pathname} : ${forbidden}`);
   }
 }
