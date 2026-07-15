@@ -1,0 +1,12 @@
+---
+import { siteConfig } from "../config/site";
+interface Props { label?: string; secondary?: boolean; compact?: boolean }
+const { label = "Télécharger sur l’App Store", secondary = false, compact = false } = Astro.props;
+---
+
+<a
+  class:list={["button", { "button-secondary": secondary, "button-compact": compact }]}
+  href={siteConfig.appStoreUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+>{label}<span class="visually-hidden"> (ouvre l’App Store dans un nouvel onglet)</span></a>

@@ -1,0 +1,26 @@
+---
+const benefits = [
+  { icon: "pulse", title: "Comprends ton état du jour", text: "Identifie quand maintenir le rythme, récupérer ou adapter ta séance." },
+  { icon: "route", title: "Adapte ton entraînement", text: "Le Coach tient compte de tes activités, de ton objectif et de ton ressenti récent." },
+  { icon: "peak", title: "Prépare tes prochaines courses", text: "Suis ta progression et évalue la cohérence d’une course avec ton contexte actuel." },
+];
+---
+
+<section class="section benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">DES REPÈRES, PAS DU BRUIT</p>
+      <h2 id="benefits-title">Tout ce qu’il te faut pour décider aujourd’hui.</h2>
+      <p>PyrénIQ transforme tes données récentes en repères simples, utiles et compréhensibles.</p>
+    </div>
+    <div class="benefit-grid">
+      {benefits.map((benefit) => (
+        <article class="benefit-card">
+          <span class:list={["line-icon", `line-icon-${benefit.icon}`]} aria-hidden="true"></span>
+          <h3>{benefit.title}</h3>
+          <p>{benefit.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

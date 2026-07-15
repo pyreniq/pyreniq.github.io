@@ -1,0 +1,17 @@
+---
+import BrandLogo from "./BrandLogo.astro";
+import { siteConfig } from "../config/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><BrandLogo /><p>{siteConfig.tagline}.</p></div>
+    <nav aria-label="Liens de pied de page">
+      <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer">App Store<span class="visually-hidden"> (nouvel onglet)</span></a>
+      <a href={siteConfig.legal.privacy}>Confidentialité</a>
+      <a href={siteConfig.legal.support}>Support</a>
+      <a href={siteConfig.legal.accountDeletion}>Suppression du compte</a>
+    </nav>
+    <p class="copyright">© 2026 PyrénIQ</p>
+  </div>
+</footer>

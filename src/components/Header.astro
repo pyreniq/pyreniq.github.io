@@ -1,0 +1,21 @@
+---
+import BrandLogo from "./BrandLogo.astro";
+import AppStoreCta from "./AppStoreCta.astro";
+import { siteConfig } from "../config/site";
+interface Props { minimal?: boolean }
+const { minimal = false } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href={siteConfig.home} aria-label="PyrénIQ, accueil"><BrandLogo /></a>
+    {!minimal && (
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href={`${siteConfig.home}#coach`}>Le Coach</a>
+        <a href={`${siteConfig.home}#objectif`}>Objectif</a>
+        <a href={`${siteConfig.home}#courses`}>Courses</a>
+      </nav>
+    )}
+    <AppStoreCta label="Télécharger" compact />
+  </div>
+</header>

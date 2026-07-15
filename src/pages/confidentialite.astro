@@ -1,0 +1,35 @@
+---
+import LegalPageLayout from "../components/LegalPageLayout.astro";
+import { siteConfig } from "../config/site";
+---
+
+<LegalPageLayout title="Politique de confidentialité" description="Politique de confidentialité de l’application PyrénIQ." updated="28 juin 2026">
+  <p>Cette politique décrit les données utilisées par PyrénIQ V1, application d’accompagnement sportif éditée par Nicolas Lherm.</p>
+  <h2>Données collectées</h2>
+  <p>PyrénIQ peut traiter les données suivantes :</p>
+  <ul>
+    <li>compte utilisateur : identifiant, email et informations de connexion nécessaires ;</li>
+    <li>activités sportives synchronisées depuis Strava : type d’activité, dates, distance, durée, dénivelé et données associées utiles à l’analyse ;</li>
+    <li>objectif sportif : titre, sport, date cible, distance, dénivelé, priorité et notes ;</li>
+    <li>journal ressenti : fatigue, sommeil, motivation, douleur déclarée, commentaire et date ;</li>
+    <li>données Coach : recommandations, contexte agrégé, retours utilisateur sur les conseils ;</li>
+    <li>données techniques minimales nécessaires au fonctionnement et au support ;</li>
+    <li>jetons OAuth et liens de connexion nécessaires à Strava et à l’authentification, stockés côté serveur ou via les services utilisés.</li>
+  </ul>
+  <h2>Finalités</h2>
+  <p>Ces données servent à afficher l’historique sportif et la charge d’entraînement, adapter les conseils PyrénIQ, suivre un objectif, permettre la synchronisation Strava, sécuriser le compte et fournir le support.</p>
+  <p>PyrénIQ ne vend pas les données personnelles.</p>
+  <h2>Santé et limites sportives</h2>
+  <p>PyrénIQ fournit des conseils indicatifs d’entraînement et de prudence. L’app ne fournit pas de diagnostic médical, ne remplace pas un médecin, un kinésithérapeute, un entraîneur ou un professionnel de santé, et ne garantit aucune performance.</p>
+  <p>En cas de douleur persistante, symptôme inhabituel ou doute médical, consultez un professionnel qualifié.</p>
+  <h2>Services tiers</h2>
+  <p>PyrénIQ peut s’appuyer sur Supabase pour l’authentification et les données, Strava pour la synchronisation d’activités, OpenAI pour certaines analyses Coach côté serveur, Render et Streamlit pour les services web, et Expo, EAS et Apple pour la distribution mobile. Chaque service peut traiter des données selon ses propres conditions et politiques.</p>
+  <h2>Conservation</h2>
+  <p>Les données sont conservées tant que le compte est actif ou tant qu’elles sont nécessaires au fonctionnement de PyrénIQ, au support et à la sécurité. Les demandes de suppression suivent le processus décrit ci-dessous.</p>
+  <h2>Suppression de compte et de données</h2>
+  <p>L’utilisateur peut demander la suppression de son compte et de ses données depuis l’app mobile. La demande couvre les données applicatives liées au compte PyrénIQ lorsque son traitement est effectué.</p>
+  <p>PyrénIQ ne supprime pas les données directement chez Strava. L’utilisateur peut révoquer l’accès PyrénIQ depuis son compte Strava.</p>
+  <p><a href={siteConfig.legal.accountDeletion}>Consulter la procédure de suppression du compte</a>.</p>
+  <h2>Contact</h2>
+  <p>Pour toute question relative aux données : <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</p>
+</LegalPageLayout>

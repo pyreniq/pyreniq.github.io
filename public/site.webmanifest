@@ -1,0 +1,13 @@
+{
+  "name": "PyrénIQ",
+  "short_name": "PyrénIQ",
+  "description": "Ton coach IA sportif.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F8F6",
+  "theme_color": "#F5F8F6",
+  "icons": [
+    { "src": "favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

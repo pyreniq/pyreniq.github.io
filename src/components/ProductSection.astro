@@ -1,0 +1,28 @@
+---
+import PhoneMockup from "./PhoneMockup.astro";
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  bullets: string[];
+  image: ImageMetadata;
+  alt: string;
+  reverse?: boolean;
+  tone?: "default" | "cream" | "dark";
+  crop?: boolean;
+}
+const { id, eyebrow, title, text, bullets, image, alt, reverse = false, tone = "default", crop = false } = Astro.props;
+---
+
+<section class:list={["section", "product-section", `tone-${tone}`]} id={id} aria-labelledby={`${id}-title`}>
+  <div class:list={["container", "product-grid", { reverse }]}>
+    <div class="product-visual"><PhoneMockup src={image} alt={alt} crop={crop} /></div>
+    <div class="product-copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="lead-small">{text}</p>
+      <ul class="check-list">{bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+    </div>
+  </div>
+</section>

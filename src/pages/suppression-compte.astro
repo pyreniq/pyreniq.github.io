@@ -1,0 +1,22 @@
+---
+import LegalPageLayout from "../components/LegalPageLayout.astro";
+import { siteConfig } from "../config/site";
+---
+
+<LegalPageLayout title="Suppression du compte" description="Procédure officielle pour demander la suppression d’un compte PyrénIQ." updated="28 juin 2026">
+  <p>La suppression n’est pas automatique ni instantanée. PyrénIQ enregistre une demande traçable qui est ensuite vérifiée et traitée par le support.</p>
+  <h2>Faire la demande dans l’application</h2>
+  <ol>
+    <li>Ouvrez PyrénIQ et connectez-vous au compte concerné.</li>
+    <li>Ouvrez <strong>Compte</strong>, puis <strong>Suppression du compte</strong>.</li>
+    <li>Tapez <strong>SUPPRIMER</strong> pour confirmer.</li>
+    <li>Envoyez la demande.</li>
+  </ol>
+  <p>La demande couvre les données applicatives liées au compte PyrénIQ — profil, objectif, journal, retours Coach, liens OAuth et données synchronisées côté PyrénIQ — lorsque le traitement est effectué.</p>
+  <h2>Après la demande</h2>
+  <p>Le support vérifie l’identité du compte et traite les données applicatives et les connexions associées selon la procédure de production en vigueur. Une trace minimale de la demande peut être conservée si la loi applicable ou le support l’exige.</p>
+  <h2>Connexion Strava</h2>
+  <p>PyrénIQ ne supprime pas les données directement chez Strava. Vous pouvez révoquer l’accès PyrénIQ depuis votre compte Strava.</p>
+  <h2>Besoin d’aide ?</h2>
+  <p>Si vous ne pouvez plus accéder à l’application, contactez <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.</p>
+</LegalPageLayout>

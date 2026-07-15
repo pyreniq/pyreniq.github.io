@@ -1,0 +1,13 @@
+---
+import { Image } from "astro:assets";
+import appIcon from "../assets/brand/pyreniq-app-icon.png";
+import { siteConfig } from "../config/site";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+
+<span class:list={["brand-logo", { compact }]}>
+  <Image src={appIcon} alt="" width={40} height={40} format="webp" quality={88} />
+  <span>{siteConfig.name}</span>
+</span>

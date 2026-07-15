@@ -1,0 +1,24 @@
+---
+import PhoneMockup from "./PhoneMockup.astro";
+import AppStoreCta from "./AppStoreCta.astro";
+import today from "../assets/screens/pyreniq-today.png";
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">TON COACH IA SPORTIF</p>
+      <h1>Une décision claire pour mieux t’entraîner.</h1>
+      <p class="lead">PyrénIQ analyse tes activités, ton objectif et ton ressenti pour t’aider à adapter chaque journée, sans plan figé.</p>
+      <div class="hero-actions">
+        <AppStoreCta />
+        <a class="button button-secondary" href="#coach">Découvrir l’application</a>
+      </div>
+      <p class="reassurance">Disponible sur iPhone <span aria-hidden="true">·</span> Conçu pour les sports d’endurance</p>
+    </div>
+    <div class="hero-visual" aria-label="Aperçu de l’application PyrénIQ">
+      <div class="hero-halo"></div>
+      <PhoneMockup src={today} alt="Écran Aujourd’hui de PyrénIQ présentant une recommandation de récupération à vélo." eager />
+    </div>
+  </div>
+</section>

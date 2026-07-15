@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Benefits from "../components/Benefits.astro";
+import ProductSection from "../components/ProductSection.astro";
+import MultiSportSection from "../components/MultiSportSection.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Footer from "../components/Footer.astro";
+import coach from "../assets/screens/pyreniq-coach.png";
+import objective from "../assets/screens/pyreniq-objective.png";
+import courses from "../assets/screens/pyreniq-courses.png";
+import { siteConfig } from "../config/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: siteConfig.name,
+  applicationCategory: "SportsApplication",
+  operatingSystem: "iOS",
+  downloadUrl: siteConfig.appStoreUrl,
+  description: siteConfig.seoDescription,
+};
+---
+
+<BaseLayout>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+  <main id="contenu">
+    <Hero />
+    <Benefits />
+    <ProductSection
+      id="coach"
+      eyebrow="LE COACH PYRÉNIQ"
+      title="Un Coach qui s’adapte à ta réalité."
+      text="PyrénIQ ne se contente pas d’afficher un programme figé. Ses recommandations évoluent selon ta charge récente, ta récupération, tes habitudes sportives et les données disponibles."
+      bullets={["Une recommandation claire pour aujourd’hui", "Une vision adaptative des prochains jours", "Une approche compatible avec plusieurs sports"]}
+      image={coach}
+      alt="Écran Coach de PyrénIQ présentant une semaine adaptative."
+      crop
+      tone="dark"
+    />
+    <ProductSection
+      id="objectif"
+      eyebrow="TON CAP"
+      title="Reste aligné avec ton objectif."
+      text="Visualise ton objectif principal, comprends où tu en es et repère les signaux qui méritent ton attention."
+      bullets={["Un objectif principal clairement identifié", "Des repères sur l’endurance, la régularité et la récupération", "Une préparation qui évolue avec ton activité réelle"]}
+      image={objective}
+      alt="Écran Objectif de PyrénIQ présentant le suivi d’une préparation de course."
+      reverse
+      tone="cream"
+    />
+    <ProductSection
+      id="courses"
+      eyebrow="TES PROCHAINES COURSES"
+      title="Choisis des courses cohérentes avec ton profil."
+      text="PyrénIQ t’aide à comprendre comment une course se compare à ton niveau, à ton historique récent et à ton objectif."
+      bullets={["Un avis synthétique du Coach", "Une lecture de la distance, du dénivelé et des efforts longs", "Des informations de fiabilité sur les dates et les données"]}
+      image={courses}
+      alt="Écran Courses de PyrénIQ présentant l’avis du Coach sur une course."
+    />
+    <MultiSportSection />
+    <FinalCta />
+  </main>
+  <Footer />
+</BaseLayout>
