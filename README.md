@@ -1,8 +1,8 @@
 # Site officiel PyrénIQ
 
-`pyreniq-public` est le dépôt public du site vitrine officiel de l’application mobile PyrénIQ :
+`pyreniq/pyreniq.github.io` est le dépôt public du site vitrine officiel de l’application mobile PyrénIQ :
 
-https://nicolaslherm.github.io/pyreniq-public/
+https://pyreniq.github.io/
 
 Le site présente le produit, renvoie vers l’App Store et héberge les pages publiques de confidentialité, support et suppression du compte. Il est entièrement statique, construit avec Astro et publié gratuitement avec GitHub Pages.
 
@@ -36,7 +36,7 @@ npm run preview
 
 Le preview est généralement disponible sur :
 
-http://localhost:4321/pyreniq-public/
+http://localhost:4321/
 
 Pour lancer le serveur de développement :
 
@@ -44,7 +44,7 @@ Pour lancer le serveur de développement :
 npm run dev
 ```
 
-## Tester temporairement avec une base racine
+## Tester la configuration de production
 
 ```sh
 PUBLIC_SITE_URL=http://localhost:4321 \
@@ -54,7 +54,7 @@ PUBLIC_BASE_PATH=/ npm run validate:build
 npm run preview
 ```
 
-Rejouez ensuite un build normal avant de livrer les fichiers de production.
+Ces valeurs correspondent aux valeurs de production par défaut.
 
 ## Modifier le contenu
 
@@ -70,8 +70,8 @@ L’URL App Store est centralisée dans `src/config/site.ts` et ne doit pas êtr
 
 La configuration de production utilise :
 
-- `site` : `https://nicolaslherm.github.io` ;
-- `base` : `/pyreniq-public`.
+- `site` : `https://pyreniq.github.io` ;
+- `base` : `/`.
 
 Le workflow `.github/workflows/website-pages.yml` installe les dépendances, contrôle TypeScript/Astro, construit le site, valide `dist`, puis publie uniquement ce dossier avec les actions GitHub Pages officielles.
 

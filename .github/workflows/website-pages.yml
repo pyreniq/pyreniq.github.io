@@ -36,8 +36,8 @@ jobs:
         run: npm run check
       - name: Build static website
         env:
-          PUBLIC_SITE_URL: https://nicolaslherm.github.io
-          PUBLIC_BASE_PATH: /pyreniq-public
+          PUBLIC_SITE_URL: https://pyreniq.github.io
+          PUBLIC_BASE_PATH: /
         run: npm run build
       - name: Validate static output
         run: npm run validate:build
