@@ -1,12 +1,25 @@
 {
   "name": "PyrénIQ",
   "short_name": "PyrénIQ",
-  "description": "Ton coach IA sportif.",
+  "id": "/",
+  "description": "Application française de coach trail IA pour adapter son entraînement et préparer trail ou ultra-trail.",
+  "lang": "fr-FR",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F5F8F6",
   "theme_color": "#F5F8F6",
+  "categories": ["sports", "health", "lifestyle"],
+  "prefer_related_applications": true,
+  "related_applications": [
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/fr/app/pyr%C3%A9niq/id6784135539",
+      "id": "6784135539"
+    }
+  ],
   "icons": [
     { "src": "favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
     { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }

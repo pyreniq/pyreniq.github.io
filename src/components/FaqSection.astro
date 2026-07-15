@@ -1,0 +1,21 @@
+---
+import { faqItems } from "../data/faq";
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-shell">
+    <div class="section-heading">
+      <p class="eyebrow">QUESTIONS SUR LE COACH TRAIL IA</p>
+      <h2 id="faq-title">Tout comprendre avant de préparer ton prochain trail.</h2>
+      <p>Des réponses concrètes sur l’entraînement trail, la préparation ultra et l’analyse de tes activités.</p>
+    </div>
+    <div class="faq-list">
+      {faqItems.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -8,5 +8,7 @@ const { label = "Télécharger sur l’App Store", secondary = false, compact = 
   class:list={["button", { "button-secondary": secondary, "button-compact": compact }]}
   href={siteConfig.appStoreUrl}
   target="_blank"
-  rel="noopener noreferrer"
+  rel="noopener noreferrer external"
+  aria-label={`${label} — PyrénIQ, application de coach trail IA pour iPhone`}
+  title="Télécharger PyrénIQ, coach trail IA pour iPhone"
 >{label}<span class="visually-hidden"> (ouvre l’App Store dans un nouvel onglet)</span></a>

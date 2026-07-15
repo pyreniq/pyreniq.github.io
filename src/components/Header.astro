@@ -11,9 +11,10 @@ const { minimal = false } = Astro.props;
     <a class="brand-link" href={siteConfig.home} aria-label="PyrénIQ, accueil"><BrandLogo /></a>
     {!minimal && (
       <nav class="desktop-nav" aria-label="Navigation principale">
-        <a href={`${siteConfig.home}#coach`}>Le Coach</a>
-        <a href={`${siteConfig.home}#objectif`}>Objectif</a>
+        <a href={`${siteConfig.home}#coach`}>Coach trail</a>
+        <a href={`${siteConfig.home}#objectif`}>Préparation</a>
         <a href={`${siteConfig.home}#courses`}>Courses</a>
+        <a href={`${siteConfig.home}#faq`}>FAQ</a>
       </nav>
     )}
     <AppStoreCta label="Télécharger" compact />
